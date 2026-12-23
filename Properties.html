@@ -38,6 +38,7 @@
     @media(max-width:992px){ .listings-grid{grid-template-columns:1fr 1fr;} }
     @media(max-width:600px){ .listings-grid{grid-template-columns:1fr;} .filter-inner{flex-direction:column;align-items:stretch;} }
   </style>
+  <link rel="stylesheet" href="css/features.css"/>
 </head>
 <body>
 <nav class="navbar scrolled">
@@ -62,6 +63,23 @@
   <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Properties</span></div>
 </section>
 
+<section class="budget">
+  <div class="container">
+    <h2>What's your budget?</h2>
+    <div class="modes"><button class="filter-btn active" data-mode="rent">Rent</button><button class="filter-btn" data-mode="sale">Buy</button></div>
+    <svg id="dial" viewBox="0 0 200 120" aria-hidden="true">
+      <path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="#31445c" stroke-width="16"/>
+      <path id="arc" d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="#f5c518" stroke-width="16" pathLength="100"/>
+      <g id="needle"><path d="M97 100 L100 34 L103 100 Z" fill="#fff"/></g>
+      <circle cx="100" cy="100" r="8" fill="#f5c518"/>
+    </svg>
+    <div id="amount">₦0</div>
+    <p>Total budget, estimated fees included</p>
+    <input id="budget" type="range" min="0" max="1000" aria-label="Total budget"/>
+    <button id="ask" class="btn btn-gold">Ask us on WhatsApp</button>
+  </div>
+</section>
+
 <div class="filter-bar">
   <div class="container">
     <div class="filter-inner">
@@ -78,6 +96,7 @@
 <section class="listings">
   <div class="container">
     <p class="listings-count fade-up">Showing <span>9 properties</span> — curated for premium living</p>
+    <p id="empty" hidden>Nothing listed within that yet. Try a higher budget or ask us on WhatsApp.</p>
     <div class="listings-grid">
 
       <div class="prop-card fade-up" data-category="sale residential">
@@ -289,24 +308,26 @@
 </footer>
 
 <a href="https://wa.me/2348166446928" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+<dialog id="modal">
+  <button id="close" aria-label="Close">&times;</button>
+  <h3 id="m-title"></h3><p id="m-place"></p>
+  <ul id="m-costs"></ul>
+  <div id="m-notes"></div>
+  <form id="request">
+    <div class="kinds">
+      <label><input type="radio" name="kind" value="inspect" checked> Inspect it</label>
+      <label><input type="radio" name="kind" value="offer"> Make an offer</label>
+      <label><input type="radio" name="kind" value="ask"> Ask</label>
+    </div>
+    <label>Your name<input name="who" required></label>
+    <label>Preferred date<input name="date" type="date"></label>
+    <label>Your offer (₦)<input name="offer" type="number" min="1"></label>
+    <label>Your question<textarea name="question" rows="3"></textarea></label>
+    <button class="btn btn-gold">Send on WhatsApp</button>
+  </form>
+</dialog>
+
 <script src="js/main.js"></script>
-<script>
-  document.querySelectorAll('.filter-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const filter = btn.getAttribute('data-filter');
-      document.querySelectorAll('.prop-card').forEach(card => {
-        card.style.display = (filter === 'all' || card.getAttribute('data-category').includes(filter)) ? 'block' : 'none';
-      });
-    });
-  });
-  document.querySelector('.filter-search input').addEventListener('input', function() {
-    const query = this.value.toLowerCase();
-    document.querySelectorAll('.prop-card').forEach(card => {
-      card.style.display = card.innerText.toLowerCase().includes(query) ? 'block' : 'none';
-    });
-  });
-</script>
+<script src="js/features.js"></script>
 </body>
 </html>
