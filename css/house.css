@@ -1,0 +1,42 @@
+.house {
+  position: relative;
+  text-align: center;
+}
+.house canvas {
+  display: block;
+  margin: 0 auto;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.house p {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 10px;
+}
+.house button {
+  padding: 10px 22px;
+  border-radius: 100px;
+  border: 0;
+  background: var(--gold);
+  color: var(--navy);
+  font:
+    600 0.82rem "Outfit",
+    sans-serif;
+  cursor: pointer;
+}
+@media (max-width: 992px) {
+  .hero-visual {
+    display: block;
+  }
+  .hero-visual .floating-stat {
+    display: none;
+  }
+}
+@media (max-width: 992px) {
+  .hero .scroll-hint {
+    display: none;
+  }
+  .hero {
+    padding-bottom: 48px;
+  }
+}
