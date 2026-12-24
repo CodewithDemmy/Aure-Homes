@@ -40,3 +40,19 @@
     padding-bottom: 48px;
   }
 }
+/* Keep the 3D view inside the screen on phones */
+.hero-grid > * {
+  min-width: 0;
+}
+.house canvas {
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 992px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .house {
+    padding-bottom: 56px;
+  }
+}

@@ -95,7 +95,7 @@ if (card && renderer) {
 
   new ResizeObserver(() => {
     const w = box.clientWidth, h = Math.round(Math.min(w * 0.85, 460));
-    renderer.setSize(w, h);
+    renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.position.z = w < 420 ? 17 : 15;
     camera.updateProjectionMatrix();
